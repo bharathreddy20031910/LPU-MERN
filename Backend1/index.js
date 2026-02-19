@@ -1,11 +1,12 @@
 const express = require('express')
 const mongoose = require('mongoose')
 const route = require('../Backend1/routes/authroute')
+const morgan = require('morgan')
 
 const app = express()
 
 app.use(express.json())
-
+app.use(morgan(":method :url :status"))
 mongoose.connect('mongodb://localhost:27017/students')
 .then(()=>{console.log("DB connected")})
 

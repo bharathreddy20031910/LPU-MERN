@@ -3,7 +3,8 @@ const User = require('../models/UserSchema')
 const jwt = require('jsonwebtoken')
 const Projects = require('../models/ProjectSchema')
 const Marks = require('../models/MarksSchema')
-
+const {v4:uuidv4} = require('uuid')
+const {randomUUID} = require('crypto')
 
 
 
@@ -30,8 +31,8 @@ return res.json("Invalid Credentials")
 const register =  async (req,res)=>{
 try {
     const {name,email,password,role,department}= req.body
-    const Id = uuidv4()
-     const user = await User.create({name,email,password,role,department})
+const Id = randomUUID()
+     const user = await User.create({name,email,collegeId:Id,password,role,department})
     res.status(201).json(user)
 } catch (error) {
     res.status(400).json(error)

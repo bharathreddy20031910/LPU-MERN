@@ -3,8 +3,10 @@ const {login,register,profile,marks,search,project,studentDetails
     ,approve,rejected,teacherDetails
 } = require('../controllers/authController')
 const { verifyToken , isteacher} = require('../middleware/authMiddle')
+const {registrationValidator} = require('../validator/bodyvaliadtor')
+const {validate}=require('../validator/validatemiddle')
 
-
+  
 
 router.post("/api/login",login)
 router.post("/api/users",register)
