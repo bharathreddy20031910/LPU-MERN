@@ -1,0 +1,19 @@
+const router = require('express').Router()
+const {login,register,profile,marks,search,project,studentDetails
+    ,approve,rejected,teacherDetails
+} = require('../controllers/authController')
+const { verifyToken , isteacher} = require('../middleware/authMiddle')
+
+
+
+router.post("/api/login",login)
+router.post("/api/users",register)
+router.post("/api/marks",marks )
+router.get("/api/students",search)
+router.post("/api/projects",project)
+router.get("/api/student/:id",verifyToken,studentDetails)
+router.get("/api/teacher/:id",verifyToken,teacherDetails)
+router.patch("/api/projects/:id/approve",verifyToken,isteacher,approve)
+router.patch("/api/projects/:id/rejected",verifyToken,isteacher,rejected)
+
+module.exports = router
