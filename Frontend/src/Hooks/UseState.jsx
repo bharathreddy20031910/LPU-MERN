@@ -18,14 +18,14 @@ fetch("https://jsonplaceholder.typicode.com/users")
 console.log(users)
 
 
-  //   useEffect(()=>{
-  //  if (count%2 === 0) {
-  //   setType("EVEN")
-  //  }
-  //  else{
-  //   setType("ODD")
-  //  }
-  //   },[count])
+    useEffect(()=>{
+   if (count%2 === 0) {
+    setType("EVEN")
+   }
+   else{
+    setType("ODD")
+   }
+    },[count])
 
   //   const price = 300
   //   const total = price * quantity
@@ -49,7 +49,7 @@ console.log(users)
 <button onClick={()=>setShowpassword((prev)=>!prev)}>{showpassword?"Wanna see":"No its privacy"}</button>
            */}
 
-{
+{/* {
   users.map((user)=>{
 return(
   <>
@@ -60,7 +60,7 @@ return(
   </>
 )
   })
-}
+} */}
     </div>
   )
 }

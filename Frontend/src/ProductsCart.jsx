@@ -1,10 +1,9 @@
 import React from 'react'
 import Cart from './Cart'
-import { CartContext } from './context/CartAPI'
-import { useContext } from 'react'
+import { useCart } from './context/CartAPI'
 
 const ProductsCart = ({products}) => {
-const {items,setItems} = useContext(CartContext)
+const {items,setItems} = useCart()
 console.log(items)
   return (
     <div>

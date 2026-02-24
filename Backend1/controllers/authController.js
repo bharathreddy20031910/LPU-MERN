@@ -15,16 +15,41 @@ try {
     if(!user){
 return res.json("Invalid Credentials")
     }
-    const acesstoken = jwt.sign({user:user._id , email:user.email},"Bharath",{expiresIn:"24h"})
-    if(user.role === "Teacher"){
-  return res.status(200).json({message: `welcome ${user.role}` , acesstoken})
-    }
-    res.status(200).json({acesstoken,user})
-    console.log(token)
+    const acesstoken = jwt.sign({user:user._id , email:user.email},"Bharath",{expiresIn:"5m"})
+    const refreshToken = jwt.sign({user:user._id , email:user.email},"BharathRefresh",{expiresIn:"7d"})
+
+    user.refreshToken = refreshToken
+    await user.save()
+
+        if(user.role === "Teacher"){
+    return res.status(200).json({message: `welcome ${user.role}` , acesstoken,refreshToken})
+        }
+        res.status(200).json({acesstoken,refreshToken,user})
 
 } catch (error) {
    res.status(400).json(error) 
    console.log(error)
+}
+}
+
+
+const refreshToken = async (req,res)=>{
+    const {token} = req.body
+    if(!token){
+ return res.status(401).json({message:"No token is there"})
+    }
+try {
+    const payload = jwt.verify(token,"BharathRefresh")
+     const user = await User.findById(payload.user)
+
+     if(!user || user.refreshToken !== token){
+        return res.status(401).json({message:"Unauthorized"})
+     }
+
+     const acesstoken = jwt.sign({user:user._id , email:user.email},"Bharath",{expiresIn:"15m"})
+     res.status(200).json({acesstoken,message:"Login sucessfull"})
+} catch (error) {
+    res.status(400).json(error)
 }
 }
 
@@ -152,4 +177,4 @@ await project.save()
     }
 }
 
-module.exports = {login,register,profile,marks,search,project,studentDetails,approve,rejected,teacherDetails}
+module.exports = {login,register,profile,marks,search,project,studentDetails,approve,rejected,teacherDetails,refreshToken}

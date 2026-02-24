@@ -4,16 +4,16 @@ import { useNavigate } from 'react-router-dom'
 const Useref = () => {
     const [count , setCount] = useState(0)
 const ref = useRef(count)
-const navigate = useNavigate()
-// const inputRef = useRef(null)
-// const scrollTo = useRef(null)
+// const navigate = useNavigate()
+const inputRef = useRef(null)
+const scrollTo = useRef(null)
 
 // const scroll =()=>{
 //   scrollTo.current.scrollIntoView({behavior:"smooth"})
 // }
-// useEffect(()=>{
-//   inputRef.current.focus()
-// },[])
+useEffect(()=>{
+  inputRef.current.focus()
+},[])
 // ref.current++
 useEffect(()=>{
     ref.current = count
@@ -33,8 +33,7 @@ useEffect(()=>{
         <h1>Prev:{ref.current}</h1>
       <button onClick={()=>setCount(count+1)}> Inc</button>
 
-{/*}
-      <input type="text " ref={inputRef} placeholder='Enter email' />
+        <input ref={inputRef} type="text" placeholder='Enter your name' />  
       {/* <button onClick={()=>setCount(count+1)}>ADD TO CART </button> */}
       <button onClick={scroll}> Scrolldown ContactUs</button>
 

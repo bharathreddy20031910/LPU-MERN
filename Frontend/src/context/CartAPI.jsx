@@ -16,3 +16,7 @@ export const useCart =()=>{
 return useContext(CartContext)
 }
 
+
+export const useInc =()=>{
+    return 
+}

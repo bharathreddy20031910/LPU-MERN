@@ -15,7 +15,7 @@ const verifyToken =(req,res,next)=>{
      req.user = payload
      next()
  } catch (error) {
-    
+  return res.status(401).json({message:"Invalid or expired token"})
  }
 
 }
@@ -35,8 +35,8 @@ const verifyToken =(req,res,next)=>{
 
 const isteacher = async (req,res,next)=>{
     const role = req.headers.role
-    if(!role === "Teacher"){
-      return res.status(404).json({message:"unauthorized"})
+    if(role !== "Teacher"){
+      return res.status(403).json({message:"unauthorized"})
     }
     next()
 }

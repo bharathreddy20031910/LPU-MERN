@@ -25,9 +25,9 @@ const limiter= ratelimit({
 })
 
 cloudinary.config({
-    cloud_name:"dc4gf8qle",
-    api_key:"698711661941846",
-    api_secret:"ErwQ0Bk92DOTZX0f3oaWJR-7Ksk"
+    cloud_name:"",
+    api_key:"",
+    api_secret:""
 })
 
 const storage = new CloudinaryStorage({

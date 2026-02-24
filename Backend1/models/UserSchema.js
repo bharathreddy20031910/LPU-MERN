@@ -26,6 +26,9 @@ const studentScheme = new mongoose.Schema({
     department:{
         type:String,
         required:true
+    },
+    refreshToken:{
+        type:String
     }
 },{timestamps:true})
 

@@ -1,8 +1,8 @@
 import React from 'react'
 
-const UseCallback1 =React.memo(({handleClick,name })=>{
+const UseCallback1 =React.memo(({handleClick })=>{
     console.log("Child Clicked")
-    console.log(name)
+    // console.log(name)
 return(
     <>
 <button onClick={handleClick}>Click</button>

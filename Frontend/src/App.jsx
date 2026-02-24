@@ -13,6 +13,7 @@ import ProductsCart from "./ProductsCart";
 import UseSearch from "./Hooks/UseSerch";
 import UseLayout from "./Hooks/UseLayout";
 import UseSearchParams from "./assets/UseSearchParams";
+import Login2 from "./assets/Login2";
 
 
 //  class App extends React.Component{
@@ -40,6 +41,8 @@ import UseSearchParams from "./assets/UseSearchParams";
 //  }
 
 const App =()=>{
+
+  
   const products = [
     {id:1, name:"Mobile", price:10000 , qty:1},
     {id:2, name:"Laptop", price:100000 , qty:1},
@@ -61,8 +64,9 @@ const App =()=>{
      <Route path="/login" element={<Login/>}/>  */}
 {/* <Route path="/callback" element={<UseCallback/>}/> */}
     {/* <Route path="/pro" element={<ProductsCart products={products}/>}/> */}
-     <Route path="/" element={<UseSearchParams/>}/>
+     {/* <Route path="/" element={<UseSearchParams/>}/> */}
      {/* <Route path="/" element={<UseLayout/>}/> */}
+        <Route path="/" element={<Login2/>}/>
 </Routes>
 </BrowserRouter>
     </>
